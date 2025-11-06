@@ -1,0 +1,271 @@
+/* Modern Beds Management - Enhanced UI */
+.bed-container {
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%);
+  position: relative;
+  min-height: 100vh;
+}
+
+.bed-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 40%, rgba(251, 207, 232, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(249, 168, 212, 0.3) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Modern Ward Container */
+.ward-container {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+  box-shadow: 
+    0 4px 24px rgba(236, 72, 153, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: 24px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.ward-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ec4899, #f472b6, #ec4899);
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.ward-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(31, 38, 135, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Premium Bed Cards */
+.bed-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+  border-radius: 18px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.bed-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.bed-card:hover::before {
+  opacity: 1;
+}
+
+.bed-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Animated Bed Status Colors */
+.bed-available {
+  border-left: 4px solid #48bb78;
+  background: linear-gradient(135deg, rgba(72, 187, 120, 0.1), rgba(56, 161, 105, 0.05));
+}
+
+.bed-occupied {
+  border-left: 4px solid #ed8936;
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.1), rgba(221, 107, 32, 0.05));
+}
+
+.bed-serious {
+  border-left: 4px solid #dd6b20;
+  background: linear-gradient(135deg, rgba(221, 107, 32, 0.15), rgba(237, 137, 54, 0.05));
+  animation: pulseWarning 2s ease-in-out infinite;
+}
+
+.bed-critical {
+  border-left: 4px solid #e53e3e;
+  background: linear-gradient(135deg, rgba(229, 62, 62, 0.2), rgba(252, 129, 129, 0.05));
+  animation: pulseCritical 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseWarning {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(221, 107, 32, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(221, 107, 32, 0); }
+}
+
+@keyframes pulseCritical {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.6); }
+  50% { box-shadow: 0 0 0 15px rgba(229, 62, 62, 0); }
+}
+
+/* Modern Bed Icon */
+.bed-icon {
+  font-size: 3rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  transition: all 0.3s ease;
+}
+
+.bed-card:hover .bed-icon {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+/* Premium Ward Stats */
+.ward-stat {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.ward-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 14px 0 0 14px;
+}
+
+.ward-stat.available::before {
+  background: linear-gradient(180deg, #48bb78, #38a169);
+}
+
+.ward-stat.occupied::before {
+  background: linear-gradient(180deg, #e53e3e, #c53030);
+}
+
+.ward-stat.total::before {
+  background: linear-gradient(180deg, #667eea, #764ba2);
+}
+
+.ward-stat:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Modal */
+.form-modal {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.form-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.form-header {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Premium Action Buttons */
+.action-buttons button {
+  position: relative;
+  overflow: hidden;
+}
+
+.action-buttons button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.action-buttons button:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Stagger animations for beds */
+.bed-card {
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.bed-card:nth-child(1) { animation-delay: 0.05s; }
+.bed-card:nth-child(2) { animation-delay: 0.1s; }
+.bed-card:nth-child(3) { animation-delay: 0.15s; }
+.bed-card:nth-child(4) { animation-delay: 0.2s; }
+.bed-card:nth-child(5) { animation-delay: 0.25s; }
+.bed-card:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
